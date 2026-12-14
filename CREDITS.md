@@ -61,3 +61,11 @@ Permission is hereby granted, free of charge, to any person obtaining a copy of 
 The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
 
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+
+## 宣纸质感背景照片
+
+- 来源：用户提供的工作区文件 `xuan_paper.jpg`。
+- 使用方式：按用户指示用作集字宣纸背景；未声明该图片的外部版权许可、产地或纸种。
+- 处理：按 EXIF 信息校正方向，保留完整 1023 × 739 画面并转换为 WebP；未裁切，未添加纤维、斑点或其他纹理。
+- 文件：`rubbing/xuan-paper.webp`；独立版离线导出使用 `data/xuan-paper.js` 中的同一图片数据。
