@@ -10,7 +10,7 @@
 - 字段说明：https://www.unicode.org/reports/tr38/
 - 许可：https://www.unicode.org/license.txt
 
-本项目使用 `kTraditionalVariant`、`kSimplifiedVariant` 处理繁简关系，使用 `kZVariant`、`kJapaneseOldVariant`、`kJapaneseNewVariant` 补充字形变体。仅保留能唯一归并到当前碑用字的连通分量；存在多个碑文归一字的冲突分量全部排除。生成结果位于 `public/data/search-aliases.json`，原始下载包不进入网页产物。
+本项目使用 `kTraditionalVariant`、`kSimplifiedVariant` 处理繁简关系，使用 `kZVariant`、`kJapaneseOldVariant`、`kJapaneseNewVariant` 补充字形变体。仅保留能唯一归并到当前碑用字的连通分量；存在多个碑文归一字的冲突分量全部排除。生成结果位于 `steles/cao-quan/data/search-aliases.json`，原始下载包不进入网页产物。
 
 UNICODE LICENSE V3
 

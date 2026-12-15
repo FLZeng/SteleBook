@@ -3,37 +3,94 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="曹全碑连续释文检索、849 字逐字序号索引、墨拓对照与原碑集字创作。独立版可离线直接打开。" />
+    <meta name="description" content="多碑帖连续释文检索、逐字序号索引、墨拓对照与原碑集字创作。独立版可离线直接打开。" />
     <meta name="theme-color" content="#f1f3ee" />
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
-    <title>曹全碑 · 逐字索引与集字创作（独立版）</title>
+    <title>碑帖逐字索引与集字创作（独立版）</title>
     <!-- 递增 v 值即可让浏览器重新加载 CSS 与 JS，无需修改文件名。 -->
-    <link rel="stylesheet" href="./assets/index.css?v=1.0.0" />
-    <!-- 直接双击 index.html 即可使用，无需 npm、构建工具或本地服务器。 -->
-    <script src="./data/characters.js?v=1.0.0" defer></script>
-    <script src="./data/search-aliases.js?v=1.0.0" defer></script>
+    <link rel="stylesheet" href="./assets/index.css?v=2.1.0" />
+    <!-- 目录先行；每部碑帖的释文与检索映射在切换时按需载入。 -->
+    <script src="./data/catalog.js?v=2.1.0" defer></script>
     <script>
 (function () {
   var nativeFetch = window.fetch ? window.fetch.bind(window) : null;
+
   function jsonResponse(payload) {
     return Promise.resolve(new Response(JSON.stringify(payload), {
       status: 200,
       headers: { 'Content-Type': 'application/json; charset=utf-8' }
     }));
   }
+
+  function abortError() {
+    var error = new Error('读取已取消');
+    error.name = 'AbortError';
+    return error;
+  }
+
+  function loadDataScript(path, signal) {
+    return new Promise(function (resolve, reject) {
+      if (signal && signal.aborted) {
+        reject(abortError());
+        return;
+      }
+      var script = document.createElement('script');
+      function cleanup() {
+        script.remove();
+        if (signal) signal.removeEventListener('abort', onAbort);
+      }
+      function onAbort() {
+        cleanup();
+        reject(abortError());
+      }
+      script.src = './' + path;
+      script.async = true;
+      script.onload = function () {
+        cleanup();
+        resolve();
+      };
+      script.onerror = function () {
+        cleanup();
+        reject(new Error('离线数据读取失败：' + path));
+      };
+      if (signal) signal.addEventListener('abort', onAbort, { once: true });
+      document.head.appendChild(script);
+    });
+  }
+
   window.fetch = function (input, init) {
     var url = String(input && input.url ? input.url : input);
-    if (url.indexOf('data/characters.json') !== -1) return jsonResponse(window.CQ_CHARACTERS_DATA);
-    if (url.indexOf('data/search-aliases.json') !== -1) return jsonResponse(window.CQ_SEARCH_ALIASES);
-    if (nativeFetch) return nativeFetch(input, init);
-    return Promise.reject(new Error('独立版不需要网络请求。'));
+    var cleanUrl = url.split('?')[0].split('#')[0].replace(/^\.\//, '');
+    var catalog = window.STELE_CATALOG_DATA;
+    if (cleanUrl.indexOf('data/catalog.json') !== -1) return jsonResponse(catalog);
+
+    if (catalog && catalog.steles) {
+      for (var index = 0; index < catalog.steles.length; index += 1) {
+        var stele = catalog.steles[index];
+        var isCharacters = cleanUrl.slice(-stele.dataUrl.length) === stele.dataUrl;
+        var isAliases = cleanUrl.slice(-stele.aliasesUrl.length) === stele.aliasesUrl;
+        if (!isCharacters && !isAliases) continue;
+        var charactersStore = window.STELE_CHARACTERS_DATA = window.STELE_CHARACTERS_DATA || {};
+        var aliasesStore = window.STELE_SEARCH_ALIASES_DATA = window.STELE_SEARCH_ALIASES_DATA || {};
+        var store = isCharacters ? charactersStore : aliasesStore;
+        if (store[stele.id]) return jsonResponse(store[stele.id]);
+        var dataPath = (isCharacters ? stele.dataUrl : stele.aliasesUrl).replace(/\.json$/, '.js');
+        return loadDataScript(dataPath, init && init.signal).then(function () {
+          if (!store[stele.id]) throw new Error('离线数据内容不完整：' + stele.title);
+          return jsonResponse(store[stele.id]);
+        });
+      }
+    }
+
+    if (nativeFetch && window.location.protocol !== 'file:') return nativeFetch(input, init);
+    return Promise.reject(new Error('独立版未找到对应的本地数据。'));
   };
 })();
-</script>
-    <script src="./assets/index.js?v=1.0.0" defer></script>
+    </script>
+    <script src="./assets/index.js?v=2.1.0" defer></script>
   </head>
   <body>
     <div id="root"></div>
-    <noscript>请启用浏览器 JavaScript 后使用曹全碑逐字索引。</noscript>
+    <noscript>请启用浏览器 JavaScript 后使用碑帖逐字索引。</noscript>
   </body>
 </html>
