@@ -27,13 +27,14 @@ THE DATA FILES AND SOFTWARE ARE PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, 
 Except as contained in this notice, the name of a copyright holder shall not be used in advertising or otherwise to promote the sale, use or other dealings in these Data Files or Software without prior written authorization of the copyright holder.
 
 
-## 史晨前碑释文、拼音与检索映射
+## 史晨前后碑释文、拼音与检索映射
 
-- 原碑行款参照故宫博物院著录的 17 行、行 36 字：https://www.dpm.org.cn/collection/impres/228527.html 。
-- 释文参照维基文库《史晨碑》及公开释文，按用户提供的册页与全拓图片校核为 526 字简体文本；敬空和行末余白不计入释字：https://zh.wikisource.org/wiki/史晨碑 。
+- 前碑行款参照故宫博物院著录的 17 行、行 36 字：https://www.dpm.org.cn/collection/impres/228527.html 。
+- 前碑释文参照维基文库《史晨碑》及公开释文，按用户提供的册页与全拓图片校核为 526 字简体文本；敬空和行末余白不计入释字：https://zh.wikisource.org/wiki/史晨碑 。
+- 后碑释文以同一来源为底本，按用户提供的 29 张册页与全拓逐格校核为 424 字简体文本，并按原碑 14 行记录坐标；敬空和段落余白不计入释字。
 - 逐字拼音由 pypinyin 0.55.0 生成，并按碑语文境校订多音字、通假字和生僻字；运行页面不加载拼音库。项目：https://github.com/mozillazg/python-pinyin ，许可：MIT License。
 - 繁体映射由 OpenCC s2t（opencc-python-reimplemented 0.1.7）生成，并合并本项目既有 Unihan 映射和碑刻异体、常见释文替代用字。项目：https://github.com/BYVoid/OpenCC ，许可：Apache License 2.0。
-- 单字图与全拓图均由用户提供；全拓仅转换色彩模式和 WebP 编码，未裁切或修补碑面。
+- 前后碑单字图与全拓图均由用户提供；全拓仅转换色彩模式和 WebP 编码，未裁切或修补碑面。
 
 
 ## Lenis
